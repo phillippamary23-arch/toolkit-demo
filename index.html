@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Digital Employment Services Toolkit: a trainee’s walkthrough</title>
+<meta name="claude:search" content="Interactive walkthrough of a digital employment services toolkit, following one example TVET trainee through self-assessment, goal setting, a personal pitch, local opportunities and a progress check. Click through six steps and fill in the workbook pages. Also described as a product demo or user journey.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Serif+4:wght@400;600&display=swap">
+<style>
+:root{--bg:#e9efe9;--paper:#fbfcfa;--ink:#17302e;--mute:#5a6f6c;--line:#c5d2cc;--teal:#1d6b66;--saffron:#e3a21a;--new:#f3e4bd;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c1b;--paper:#172625;--ink:#e6efec;--mute:#9bb2ad;--line:#2d4542;--teal:#5cc4bb;--saffron:#f0b840;--new:#3a3320}}
+:root[data-theme="dark"]{--bg:#0f1c1b;--paper:#172625;--ink:#e6efec;--mute:#9bb2ad;--line:#2d4542;--teal:#5cc4bb;--saffron:#f0b840;--new:#3a3320}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,h3,.tab{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif}
+h1{font-size:1.7rem;line-height:1.15;margin:8px 0 6px}
+.sub{color:var(--mute);margin:0 0 18px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+.tab{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);padding:7px 12px;border-radius:999px;font-size:.88rem;cursor:pointer}
+.tab[aria-current="true"]{background:var(--teal);color:var(--paper);border-color:var(--teal)}
+.tab:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.page{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px 20px;margin-top:10px;border-left:8px solid var(--teal)}
+.page h2{margin:0 0 4px;font-size:1.35rem}
+.where{font-size:.85rem;color:var(--mute);margin:0 0 14px}
+.where b{font-weight:600;color:var(--ink)}
+.flag{display:inline-block;background:var(--new);border-radius:4px;padding:1px 8px;font-size:.82rem;margin-right:6px}
+label{display:block;font-weight:600;margin:14px 0 4px;font-size:.95rem}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--line);padding:6px 2px;border-radius:0}
+textarea{min-height:64px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 130px;gap:10px}
+.say{margin-top:20px;border-top:1px dashed var(--line);padding-top:10px;font-size:.9rem;color:var(--mute)}
+.say summary{cursor:pointer;color:var(--ink);font-weight:600}
+.nav{display:flex;justify-content:space-between;margin-top:16px}
+button.go{background:var(--saffron);color:#1a1405;border:0;border-radius:6px;padding:10px 18px;font:600 .95rem "Bricolage Grotesque",Arial,sans-serif;cursor:pointer}
+button.back{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:10px 16px;cursor:pointer;font:inherit}
+.pitch{background:var(--bg);border-radius:6px;padding:12px 14px;margin-top:10px;font-style:italic}
+.ill{width:100%;height:auto;max-height:120px;display:block;margin-bottom:12px}
+.sum dt{font-weight:600;margin-top:12px}.sum dd{margin:2px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>One trainee, six sittings with the toolkit</h1>
+<p class="sub">Follow Akinyi, a TVET electrical trainee in Nairobi. Type in the pages as if you were her: what you write carries through to the later steps.</p>
+<p><button class="go" id="vo" onclick="toggleVO()">Play voiceover</button></p>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div id="view"></div>
+</div>
+<script>
+var S={strength:"Fixing things and explaining them clearly",interest:"Solar installation and home wiring",goal:"Get a solar installer attachment in Nairobi",a1:"Ask my trainer for two contacts",d1:"This week",a2:"Update my CV from the template",d2:"Friday",a3:"Visit two solar companies in person",d3:"Next month",opp1:"Local solar installer, Industrial Area",opp2:"Neighbourhood electrician who takes trainees",opp3:"Youth programme listed in the toolkit",tried:"Applied online to a large firm",learned:"No reply. Walk-ins and referrals work better here, so I will ask my mentor for an introduction.",nextstep:"Visit the installer on Tuesday with my CV"};
+var steps=[
+{t:"1 Who I am",h:"First things first",w:"<b>In the toolkit:</b> Self-Assessment, Sections 1 to 5 (strengths, weaknesses, interests, personal growth, future plans).",
+f:[["strength","My strongest skill","i"],["interest","What I enjoy most","i"]],
+say:"This is a digital employment services toolkit. It helps young people move from learning a skill to finding work, and I’ll show you how one trainee uses it. This is Akinyi, an electrical trainee in Nairobi. She starts where the toolkit starts: with herself. She writes down what she is good at and what she enjoys, in her own words."},
+{t:"2 My goal",h:"Turn it into a plan",w:"<b>In the toolkit:</b> Self-Assessment, Future Plans, and the tools in the Appendix.",
+f:[["goal","My goal","i"],["a1","Action 1","i","d1"],["a2","Action 2","i","d2"],["a3","Action 3","i","d3"]],
+say:"She turns that into one goal and three small actions, each with a date. She decides, and she writes it down. That is where agency begins."},
+{t:"3 My pitch",h:"Say who I am in 30 seconds",w:"<b>In the toolkit:</b> Personal Branding, Crafting Your Elevator Pitch.",
+pitch:1,say:"Her pitch is built from what she has already written, so she never starts with a blank page. If I change an answer, the pitch changes with it. She can rehearse it before she walks into a workshop."},
+{t:"4 Near me",h:"My local opportunities",w:"<span class='flag'>Proposed addition</span> The toolkit lists national programmes. This page would let each trainee add what is near them.",
+f:[["opp1","Opportunity 1","i"],["opp2","Opportunity 2","i"],["opp3","Opportunity 3","i"]],
+say:"The toolkit lists programmes. This page lets her add the opportunities near her, so the workbook fits her own area and becomes hers."},
+{t:"5 When it fails",h:"What I tried and what I learned",w:"<span class='flag'>Proposed addition</span> Built on Overcoming Challenges and Turning Challenges into Opportunities.",
+f:[["tried","What I tried","i"],["learned","What happened and what I learned","t"],["nextstep","My next step","i"]],
+say:"When an application doesn’t work, she records what she tried, what she learned and what she will do next. A setback becomes information."},
+{t:"6 My plan",h:"Where I am now",w:"<b>In the toolkit:</b> Next Steps, and Self-Evaluation.",
+sum:1,say:"Weeks later she comes back to the same pages and sees her own plan. A trainer can start a conversation from her words instead of a blank page. That is what the toolkit is for: small, repeated decisions that the trainee makes, records and owns."}];
+var cur=0,playing=false;
+function pin(x,c){return '<path transform="translate('+x+' 20)" d="M0 18a18 18 0 0 1 36 0c0 16-18 42-18 42S0 34 0 18z" fill="var('+c+')"/><circle cx="'+(x+18)+'" cy="38" r="6" fill="var(--paper)"/>'}
+function svg(l,b){return '<svg class="ill" viewBox="0 0 400 110" role="img" aria-label="'+l+'">'+b+'</svg>'}
+var ILL=[
+svg('A trainee surrounded by her strengths','<circle cx="200" cy="38" r="18" fill="var(--teal)"/><rect x="172" y="60" width="56" height="42" rx="20" fill="var(--teal)"/><circle cx="110" cy="50" r="12" fill="var(--saffron)"/><circle cx="290" cy="50" r="12" fill="var(--saffron)"/><circle cx="70" cy="82" r="8" fill="var(--line)"/><circle cx="330" cy="82" r="8" fill="var(--line)"/>'),
+svg('A goal with three steps leading up to it','<g fill="none" stroke="var(--line)" stroke-width="6"><circle cx="90" cy="55" r="45"/><circle cx="90" cy="55" r="28" stroke="var(--teal)"/></g><circle cx="90" cy="55" r="10" fill="var(--saffron)"/><rect x="190" y="78" width="60" height="24" fill="var(--teal)" opacity=".45"/><rect x="250" y="58" width="60" height="44" fill="var(--teal)" opacity=".7"/><rect x="310" y="38" width="60" height="64" fill="var(--teal)"/>'),
+svg('A speech bubble for a personal pitch','<rect x="120" y="12" width="200" height="58" rx="14" fill="var(--teal)"/><path d="M150 70l-6 24 30-24z" fill="var(--teal)"/><rect x="142" y="28" width="120" height="7" rx="3" fill="var(--paper)"/><rect x="142" y="44" width="80" height="7" rx="3" fill="var(--paper)"/><circle cx="350" cy="56" r="13" fill="var(--saffron)"/>'),
+svg('Map pins showing opportunities nearby','<path d="M20 92h360" stroke="var(--line)" stroke-width="4"/>'+pin(80,'--teal')+pin(182,'--saffron')+pin(284,'--teal')),
+svg('A loop showing trying, learning and trying again','<path d="M140 55a60 40 0 1 1 30 35" fill="none" stroke="var(--teal)" stroke-width="8" stroke-linecap="round"/><path d="M158 100l16-14-2 22z" fill="var(--teal)"/><circle cx="260" cy="50" r="16" fill="var(--saffron)"/>'),
+svg('A checklist of progress','<g fill="var(--teal)"><circle cx="130" cy="24" r="10"/><circle cx="130" cy="55" r="10"/></g><circle cx="130" cy="86" r="10" fill="none" stroke="var(--line)" stroke-width="4"/><g fill="var(--line)"><rect x="156" y="20" width="120" height="8" rx="4"/><rect x="156" y="51" width="150" height="8" rx="4"/><rect x="156" y="82" width="90" height="8" rx="4"/></g>')];
+function pickVoice(){var v=speechSynthesis.getVoices().filter(function(x){return /^en/i.test(x.lang)});var f=v.filter(function(x){return /female|zira|hazel|susan|samantha|karen|moira|tessa|serena|fiona|victoria|allison|ava|jenny|aria|libby|sonia|natasha|catherine/i.test(x.name)});return f.filter(function(x){return /GB|KE/i.test(x.lang)})[0]||f[0]||null}
+function speak(i){if(!playing)return;cur=i;render();var u=new SpeechSynthesisUtterance(steps[i].say.replace(/<[^>]+>/g,""));u.lang="en-GB";u.rate=.95;var pv=pickVoice();if(pv){u.voice=pv;u.lang=pv.lang}u.onend=function(){if(!playing)return;if(i<5)setTimeout(function(){speak(i+1)},700);else stopVO()};speechSynthesis.speak(u)}
+function toggleVO(){if(playing){stopVO();return}playing=true;document.getElementById("vo").textContent="Stop voiceover";speechSynthesis.cancel();speak(0)}
+function stopVO(){playing=false;try{speechSynthesis.cancel()}catch(e){}document.getElementById("vo").textContent="Play voiceover"}
+if(!window.speechSynthesis)document.getElementById("vo").hidden=true;
+function esc(x){return String(x||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function tabs(){var h="";steps.forEach(function(s,i){h+='<button class="tab" role="tab" aria-current="'+(i==cur)+'" onclick="go('+i+')">'+s.t+'</button>'});document.getElementById("tabs").innerHTML=h}
+function go(i){if(playing)stopVO();cur=i;render();if(location.hash!=="#step"+(i+1))history.replaceState(null,"","#step"+(i+1))}
+function save(k,v){S[k]=v;var p=document.getElementById("pitch");if(p)p.innerHTML=pitch()}
+function pitch(){return "Hello, I’m Akinyi, an electrical trainee in Nairobi. I’m strongest at "+esc(S.strength.toLowerCase())+" and I enjoy "+esc(S.interest.toLowerCase())+". My goal is to "+esc(S.goal.charAt(0).toLowerCase()+S.goal.slice(1))+". Could I show you my CV?"}
+function render(){
+tabs();var s=steps[cur],h='<div class="page">'+ILL[cur]+'<h2>'+s.h+'</h2><p class="where">'+s.w+'</p>';
+(s.f||[]).forEach(function(f){
+ if(f[2]=="t"){h+='<label for="'+f[0]+'">'+f[1]+'</label><textarea id="'+f[0]+'" oninput="save(\''+f[0]+'\',this.value)">'+esc(S[f[0]])+'</textarea>'}
+ else if(f[3]){h+='<div class="row"><div><label for="'+f[0]+'">'+f[1]+'</label><input id="'+f[0]+'" value="'+esc(S[f[0]])+'" oninput="save(\''+f[0]+'\',this.value)"></div><div><label for="'+f[3]+'">By when</label><input id="'+f[3]+'" value="'+esc(S[f[3]])+'" oninput="save(\''+f[3]+'\',this.value)"></div></div>'}
+ else{h+='<label for="'+f[0]+'">'+f[1]+'</label><input id="'+f[0]+'" value="'+esc(S[f[0]])+'" oninput="save(\''+f[0]+'\',this.value)">'}});
+if(s.pitch)h+='<div class="pitch" id="pitch">'+pitch()+'</div><p class="where">Go back to steps 1 and 2 and change an answer: the pitch changes with it.</p>';
+if(s.sum)h+='<dl class="sum"><dt>My goal</dt><dd>'+esc(S.goal)+'</dd><dt>My actions</dt><dd>'+esc(S.a1)+' ('+esc(S.d1)+'); '+esc(S.a2)+' ('+esc(S.d2)+'); '+esc(S.a3)+' ('+esc(S.d3)+')</dd><dt>Near me</dt><dd>'+esc(S.opp1)+'; '+esc(S.opp2)+'; '+esc(S.opp3)+'</dd><dt>What I learned</dt><dd>'+esc(S.learned)+'</dd><dt>Next step</dt><dd>'+esc(S.nextstep)+'</dd></dl>';
+h+='<details class="say"><summary>Voiceover for this step</summary><p>'+s.say+'</p></details>';
+h+='<div class="nav"><button class="back" onclick="go('+Math.max(0,cur-1)+')"'+(cur?"":" disabled")+'>Back</button>'+(cur<5?'<button class="go" onclick="go('+(cur+1)+')">Next step</button>':'<span></span>')+'</div></div>';
+document.getElementById("view").innerHTML=h}
+(function(){var m=/^#step([1-6])$/.exec(location.hash);if(m)cur=+m[1]-1;render()})();
+window.addEventListener("hashchange",function(){var m=/^#step([1-6])$/.exec(location.hash);if(m){cur=+m[1]-1;render()}});
+</script>
+</body>
+</html>
